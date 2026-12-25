@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff5e3">
+<title>Offlino · 38 offline games</title>
+<meta name="description" content="Offlino brings together 38 offline games on iOS and Android. Play puzzles, board games and arcade games anywhere.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#fffdf8,#fff1d6);color:#27234c;font:1.1rem/1.55 system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px 16px}main{width:min(100%,640px);text-align:center}svg{display:block;width:150px;margin:auto;filter:drop-shadow(0 9px 6px #85461720)}h1{font-size:clamp(3rem,14vw,5.5rem);letter-spacing:-.065em;line-height:1.1;margin:8px 0;font-weight:950}p{margin:12px auto 22px;max-width:32em}strong{color:#a93a12;font-size:1.3rem}aside{background:#fffdf9;border:1px solid #edcfaa;border-radius:24px;padding:22px;box-shadow:0 6px 0 #edcfaa66}h2{margin:0;font-size:1.15rem}aside p{font-size:1rem;margin-bottom:0}footer{font-size:.9rem;margin:24px auto}button{font:inherit;color:inherit;background:#fff7e5;border:1px solid #e4c392;border-radius:14px;padding:.55em .85em;cursor:pointer}button[aria-pressed=true]{background:#322952;color:white;border-color:#322952}nav{display:flex;justify-content:center;gap:6px;margin:0 0 24px;font-size:.9rem;flex-wrap:wrap}a{color:#46338f;text-underline-offset:4px}
+</style>
+</head>
+<body><main>
+<nav aria-label="Language"><button>EN</button><button>RU</button><button>ES</button><button>PT</button><button>DE</button></nav>
+<svg viewBox="0 0 160 136" aria-hidden="true"><defs><linearGradient id="fur" x2="0" y2="1"><stop stop-color="#ffce68"/><stop offset="1" stop-color="#ff8138"/></linearGradient></defs><g stroke="#35244c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path fill="url(#fur)" d="M21 65 Q14 3 28 11 L59 31 Q80 24 101 31 L132 11 Q146 3 139 65 C168 141 -8 141 21 65Z"/><path fill="#ffac8a" stroke="none" d="M31 27 L48 37 30 50ZM129 27 112 37 130 50Z"/><path fill="#fff9eb" d="M49 65 H111 C140 65 161 146 123 127 L103 110 H57 L37 127 C-1 146 20 65 49 65Z"/><path d="M48 80 V98 M39 89 H57 M54 50 v4 M106 50 v4 M73 51 q7 9 14 0" fill="none"/><circle cx="104" cy="92" r="6" fill="#64d4ca"/><circle cx="119" cy="81" r="6" fill="#ff805c"/></g></svg>
+<h1>Offlino</h1>
+<strong>38 games · iOS &amp; Android</strong>
+<p id="intro">Play puzzles, board games and arcade games offline. One app, even on a flight.</p>
+<aside><h2>Playing offline</h2><p id="help">Open a game from the collection. Pause to see its rules or return to the menu. Rewarded videos are optional and require a connection.</p></aside>
+<footer><a href="https://claude.ai/artifact/DwdcMd1jj9Pj4QMpGYsqeS" rel="noreferrer">Privacy policy</a></footer>
+<script>
+const labels={
+ en:['38 games · iOS & Android','Play puzzles, board games and arcade games offline. One app, even on a flight.','Playing offline','Open a game from the collection. Pause to read the rules or return to the menu. Rewarded videos are optional and require a connection.','Privacy policy'],
+ ru:['38 игр · iOS и Android','Головоломки, настольные игры и аркады в одном приложении. Играй без интернета даже в самолёте.','Как играть без интернета','Выбери игру в каталоге. Нажми на паузу, чтобы прочитать правила или вернуться в меню. Видео за бонус можно посмотреть по желанию, если есть интернет.','Политика конфиденциальности'],
+ es:['38 juegos · iOS y Android','Puzles, juegos de mesa y arcades en una sola aplicación. Juega sin conexión incluso en el avión.','Cómo jugar sin conexión','Elige un juego del catálogo. Pulsa pausa para leer las reglas o volver al menú. Los vídeos con recompensa son opcionales y requieren conexión.','Política de privacidad'],
+ pt:['38 jogos · iOS e Android','Quebra-cabeças, jogos de tabuleiro e fliperama em um só aplicativo. Jogue sem internet até no avião.','Como jogar sem internet','Escolha um jogo no catálogo. Pause para ler as regras ou voltar ao menu. Os vídeos com recompensa são opcionais e precisam de internet.','Política de privacidade'],
+ de:['38 Spiele · iOS und Android','Rätsel, Brettspiele und Arcade-Spiele in einer App. Spiele offline, auch im Flugzeug.','Offline spielen','Wähle ein Spiel aus dem Katalog. Über die Pause kannst du die Regeln lesen oder zum Menü zurückkehren. Videos für Belohnungen sind freiwillig und benötigen Internet.','Datenschutz']
+};
+const buttons=document.querySelectorAll('button');
+function show(lang){
+ document.documentElement.lang=lang;
+ document.querySelectorAll('strong,#intro,h2,#help,footer a').forEach((el,i)=>el.textContent=labels[lang][i]);
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent.toLowerCase()===lang)));
+}
+buttons.forEach(b=>b.onclick=()=>show(b.textContent.toLowerCase()));
+const lang=navigator.language.slice(0,2);
+show(labels[lang]?lang:'en');
+</script>
+</main></body></html>
